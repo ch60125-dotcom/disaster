@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8">
 <title>防災小勇士</title>
-<meta name="claude:search" content="南安國小防災教育宣導網。國小學生玩五個關卡：地震保命三步驟、教室找危險、打包避難包、火場逃生、撥打119，全部過關可以拿證書。粗描邊卡通插畫風格，有戴安全帽的小勇士、火焰怪和地震怪，也附回家任務和給老師的教學建議。">
+<meta name="claude:search" content="南安國小防災教育宣導網。國小學生玩五個關卡：地震保命三步驟、教室找危險、打包避難包、火場逃生、撥打119，全部過關可以拿證書。粗描邊卡通插畫風格，有戴安全帽的小勇士、火焰怪和地震怪，也附回家任務、政府防災網站連結和給老師的教學建議。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap">
 <style>
@@ -30,7 +30,7 @@ h1{font-size:clamp(42px,6.4vw,68px);line-height:1.05}#top p{font-size:19px}
 .lamp{transform-origin:150px 0;animation:sway 1.3s ease-in-out infinite}
 .quake{animation:quake .28s linear infinite}
 </style>
-<nav aria-label="主選單"><div class="in"><a href="#play">闖關</a><a href="#cert">證書</a><a href="#home">回家任務</a><a href="#teacher">給老師</a></div></nav>
+<nav aria-label="主選單"><div class="in"><a href="#play">闖關</a><a href="#cert">證書</a><a href="#home">回家任務</a><a href="#links">防災網站</a><a href="#teacher">給老師</a></div></nav>
 <header id="top" class="band"><div class="in"><div>
 <p class="tag">南安國小防災教育宣導網</p><h1><svg viewBox="0 0 500 300" role="img" aria-label="防災小勇士"><g font-weight="700" letter-spacing="10" stroke-linejoin="round" transform="rotate(-3 250 150)"><g stroke="#1c2747" fill="#1c2747" stroke-width="22"><text x="20" y="124" font-size="124">防災</text><text x="20" y="272" font-size="142">小勇士</text><g transform="translate(4 8)"><text x="20" y="124" font-size="124">防災</text><text x="20" y="272" font-size="142">小勇士</text></g></g><text x="20" y="124" font-size="124" fill="#fff">防災</text><text x="20" y="272" font-size="142" fill="#ffd83d">小勇士</text></g></svg></h1>
 <p>地震、火災來的時候，你知道第一步要做什麼嗎？闖過五關，把保命動作記在身體裡。</p>
@@ -107,6 +107,13 @@ label.f{font-weight:700;display:grid;gap:6px;max-width:320px}input[type=text]{fo
 footer{background:var(--or)}footer .acts{margin:0 0 20px}footer p{max-width:none;margin:0 0 .4em;font-size:15px}
 </style>
 <section id="home" class="band"><div class="in"><h2>回家任務：和家人一起檢查</h2><p>做完一項就勾起來。</p><ul id="chk"></ul></div></section>
+<style>
+#links{background:var(--sky);border-block:4px solid var(--ink)}
+#lk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 16px}
+#lk a{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 12px;align-items:center;text-align:start;border-radius:20px;padding:14px 16px;font-weight:500}
+#lk b{display:block;font-size:19px;font-weight:900;line-height:1.3}#lk span span{display:block;font-size:16px;line-height:1.5}#lk small{font-size:14px;font-weight:700;color:#1d5fb8}
+</style>
+<section id="links" class="band"><div class="in"><h2>更多防災網站</h2><p>都是政府單位的網站，點一下會開新分頁，闖關進度不會不見。</p><div id="lk"></div></div></section>
 <section id="teacher" class="band"><div class="in"><h2>給老師</h2><div class="g">
 <div><h3>一節課怎麼用</h3><ul><li>先全班一起玩第一關，喊口令實際做一次「趴下、掩護、穩住」。</li><li>學生各自完成第二到第五關。</li><li>最後看自己的教室，找出一個可以改善的地方。</li></ul></div>
 <div><h3>討論題</h3><ul><li>我們班的疏散路線怎麼走？集合點在哪裡？</li><li>下課在走廊、操場或廁所遇到地震，要怎麼做？</li><li>為什麼避難時要「不推、不跑、不語」？</li></ul></div>
@@ -259,6 +266,14 @@ const d=new Date;$('#day').textContent=`中華民國 ${d.getFullYear()-1911} 年
 $('#who').oninput=e=>$('#nm').textContent=e.target.value||'　';
 let framed=true;try{framed=self!==top}catch(e){}if(!framed){$('#print').hidden=false;$('#print').onclick=()=>print()}
 const C=[['會合地點','和家人約好，走散時在哪裡見面。'],['避難包','全家一起準備，記下檢查日期。'],['高櫃子','請大人把書櫃、電視固定好，重物移到下層。'],['兩條逃生路線','從房間到屋外，至少找出兩條路，並清空雜物。'],['住宅用火災警報器','請大人按下測試鈕，確認會響。'],['睡前關房門','萬一失火，關上的門可以擋住濃煙。']];
+const cwb=`<svg viewBox="-60 -52 120 100" aria-hidden="true">${O('<circle cx="-14" cy="-14" r="24" fill="#ffd83d"/><path d="M-30 36Q-48 34-44 18Q-40 6-26 8Q-20-14 4-12Q22-10 26 6Q46 4 48 20Q48 36 34 36Z" fill="#fff"/>')}</svg>`,pin=`<svg viewBox="-60 -52 120 100" aria-hidden="true">${O('<path d="M0 44Q-34 8-34-12A34 34 0 0 1 34-12Q34 8 0 44Z" fill="#e23a2e"/><path d="M-18-8L0-24L18-8V10H-18Z" fill="#fff"/>')}</svg>`;
+const W=[['防災教育資訊網','https://disaster.moe.edu.tw/','教育部','跟著「虎災」學防災，有動畫、電子書和線上遊戲。',ICO[2]],
+['消防防災館','https://www.tfdp.com.tw/','內政部消防署','地震、火災、颱風、玩水安全和急救知識。',ICO[3]],
+['地震測報中心','https://scweb.cwa.gov.tw/','中央氣象署','查最新的地震報告，認識地震和海嘯。',ICO[0]],
+['中央氣象署','https://www.cwa.gov.tw/','交通部','看天氣預報、颱風消息和各種警特報。',cwb],
+['全民防災e點通','https://bear.emic.gov.tw/MY2/home','內政部','和家人一起查住家附近的避難收容處所。',pin],
+['防災易起來','https://easy2do.ncdr.nat.gov.tw/','國家災害防救科技中心','適合家長和老師，學習不同災害的準備方法。',ICO[1]]];
+$('#lk').innerHTML=W.map(w=>`<a class="btn" href="${w[1]}" target="_blank" rel="noopener">${w[4]}<span><b>${w[0]}</b><small>${w[2]}</small><span>${w[3]}</span></span></a>`).join('');
 const chk=()=>{$('#chk').innerHTML=C.map((c,i)=>`<li><label for="c${i}"><input type="checkbox" id="c${i}" ${S.chk[i]?'checked':''}><span><b>${c[0]}</b>${c[1]}</span></label></li>`).join('');C.forEach((_,i)=>$('#c'+i).onchange=e=>{S.chk[i]=e.target.checked;save()})};chk();
 $('#reset').onclick=()=>{S={done:{},chk:{}};save();$('#who').value='';$('#nm').textContent='　';chk();open(0);$('#play').scrollIntoView()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({cur,n:$('#who').value}));
